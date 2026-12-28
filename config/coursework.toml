@@ -1,0 +1,38 @@
+# The rules exactly as submitted for the course (configuration "A_base").
+# Kept so that every change can be compared against the starting point.
+
+[zones]
+waiting = [[355, 610], [300, 470], [560, 385], [905, 270], [1250, 215], [1300, 330], [880, 470], [470, 655]]
+bay = [[480, 660], [1300, 335], [1420, 420], [640, 760]]
+
+[person]
+height_slope = 0.0309
+height_base = 85.6
+
+[tracker]
+high_score = 0.25
+low_score = 0.10
+new_track_score = 0.25
+match_cost = 0.80
+lost_seconds = 1.0
+
+[rules]
+enter_s = 0.5
+leave_outside_s = 1.0
+leave_unseen_s = 1.0
+bay_covered = 0.40
+bay_clear = 0.20
+bay_hold_s = 1.0
+bus_min_area = 120000
+bus_still_px_s = 12.0
+duplicate_overlap = 1.01    # off
+duplicate_max_score = 0.0
+passenger_overlap = 1.01    # off
+fragment_min_score = 0.0    # off
+complete_legs = false
+reid = false
+reid_distance = 0.30
+reid_distance_long = 0.20
+reid_short_s = 5.0
+reid_speed_px_s = 80.0
+reid_memory_s = 120.0

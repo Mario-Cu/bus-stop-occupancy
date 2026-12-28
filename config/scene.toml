@@ -1,0 +1,60 @@
+# Everything that belongs to this camera and this stop lives here, not in the code.
+# Coordinates are pixels of a 1920x1080 frame. The camera does not move.
+
+[zones]
+# Pavement where people wait: from the kerb to the back of the shelter.
+waiting = [[355, 610], [300, 470], [560, 385], [905, 270], [1250, 215], [1300, 330], [880, 470], [470, 655]]
+# Stretch of road where the bus stops.
+bay = [[480, 660], [1300, 335], [1420, 420], [640, 760]]
+
+[detector]
+# Looked at a second time, enlarged, to find heads showing above the roof of a bus.
+close_up = [280, 190, 1320, 680]
+
+[person]
+# Expected height in pixels of a standing person whose head is at row y: slope * y + base.
+# `busstop calibrate` fits it on people seen in full. Used when a bus hides their legs.
+height_slope = 0.0309
+height_base = 85.6
+
+[tracker]
+high_score = 0.25
+low_score = 0.10
+new_track_score = 0.25
+match_cost = 0.80
+lost_seconds = 1.0
+
+[rules]
+enter_s = 0.5              # inside the zone this long before a person counts
+leave_outside_s = 0.3      # seen outside this long: gone
+leave_unseen_s = 1.0       # not seen at all this long: gone (absorbs detector flicker)
+
+bay_covered = 0.40         # share of the bay a large vehicle must cover to be "at the stop"
+bay_clear = 0.20           # below this it has left (two thresholds, so it does not flicker)
+bay_hold_s = 1.0
+bus_min_area = 120000      # mask size: a bus is ~200,000 px here, a van under 100,000
+bus_still_px_s = 12.0      # slower than this, the bus is standing still
+
+duplicate_overlap = 0.60   # two boxes on one person: same head and feet, and this much overlap
+duplicate_max_score = 0.50 # only a weak box can be discarded as a duplicate
+passenger_overlap = 0.80   # this much of a person inside the bus mask: driver or passenger
+fragment_min_score = 0.40  # a partial, unexplained body needs this much to start counting
+complete_legs = true       # estimate where the feet are when the bus hides the legs
+
+reid = true                # give people their identity back after losing sight of them
+reid_distance = 0.30       # colour distance after a short gap; 0 = same clothes, 1 = nothing in common
+reid_distance_long = 0.20  # after a long one the position says little, so the clothes must say more
+reid_short_s = 5.0
+reid_speed_px_s = 80.0     # how far a person may plausibly have walked meanwhile
+reid_memory_s = 120.0
+
+# What the public clip may show. See docs/privacy.md.
+[privacy]
+crop = [130, 150, 1490, 915]        # x1, y1, x2, y2
+output = [960, 540]
+# Shop fronts: everything above this line is blurred, names and all.
+facade = [[0, 0], [0, 400], [130, 362], [345, 330], [500, 300], [700, 240], [800, 228], [1130, 165], [1490, 85], [1920, 0]]
+signs = [[556, 362, 616, 406]]       # the number of the stop
+bus_front = 0.30                    # share of the bus hidden: line number, driver, logos, plate
+bus_length = 840                    # width of a whole bus in this view, in pixels
+bus_slope = 0.45                    # it advances one pixel left and this many down

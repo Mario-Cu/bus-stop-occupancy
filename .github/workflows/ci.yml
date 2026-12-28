@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e '.[dev]'
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: mypy
+      - run: python -m pytest --cov=busstop --cov-report=term
+      - name: The published numbers still hold
+        run: |
+          busstop evaluate --against config/coursework.toml --json scores.json
+          diff scores.json data/scores.json
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t busstop .
+      - run: docker run --rm busstop
+
+  no-raw-footage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The only video ever committed is the anonymised clip
+        run: |
+          found=$(git log --all --format= --name-only | sort -u | grep -iE '\.(mp4|mov|avi|mkv|webm)$' | grep -vx 'demo/clip.mp4' || true)
+          if [ -n "$found" ]; then echo "$found"; exit 1; fi

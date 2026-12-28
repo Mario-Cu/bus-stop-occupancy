@@ -1,0 +1,24 @@
+# Raw footage shows real people and a real street: it never enters the repository.
+*.mp4
+*.mov
+*.avi
+*.mkv
+!demo/clip.mp4
+/private/
+/out/
+
+# Model weights are downloaded, not redistributed.
+*.pt
+*.onnx
+*_openvino_model/
+
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+node_modules/
+dist/
+build/
