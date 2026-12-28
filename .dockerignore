@@ -1,0 +1,7 @@
+.git
+demo
+docs
+private
+out
+tests
+**/__pycache__

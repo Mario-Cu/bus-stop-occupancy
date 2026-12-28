@@ -1,0 +1,9 @@
+# Annotated by hand on the original recording, in seconds.
+stops = 34
+departs = 68
+clears = 84
+
+waiting_before = 7
+boarded = 3
+got_off = 6
+waiting_after = 3   # the same three people who were there before the bus
