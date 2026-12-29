@@ -41,3 +41,4 @@ detect: setup
 
 clip: setup
 	$(BIN)/busstop anonymize $(VIDEO) demo/clip.mp4
+	ffmpeg -v error -y -i demo/clip.mp4 -frames:v 1 -quality 80 demo/poster.webp  # must match the first outlines
