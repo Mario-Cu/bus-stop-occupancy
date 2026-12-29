@@ -94,4 +94,4 @@ tests/     synthetic scenes; no real footage
 
 AGPL-3.0, because the detections come from [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/), which uses that licence. The weights are downloaded, not included. Tracking follows [ByteTrack](https://arxiv.org/abs/2110.06864) (Zhang et al., ECCV 2022). The demo uses the [Overpass](https://overpassfont.org) typeface (SIL Open Font License).
 
-Mario Cobreros del Caz recorded and labelled the video and built the original system: detection, tracking, the counting rules and recognition by colour. This repository, its refinements and the demo were built on top of it with Claude.
+Mario Cobreros del Caz recorded and labelled the video and built the original system: detection, tracking, the counting rules and recognition by colour. This repository refines that system and adds the evaluation and the web demo.
