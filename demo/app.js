@@ -199,6 +199,16 @@
     });
   }
   clip.addEventListener("seeked", () => show(frameAt(clip.currentTime)));
+  // Servers without byte ranges, such as `make serve`, give a clip that cannot jump. Load it whole.
+  async function seekable() {
+    if (clip.seekable.length && clip.seekable.end(0) > 0) return;
+    const whole = await fetch(clip.currentSrc).then((r) => r.blob());
+    const at = clip.currentTime, playing = !clip.paused;
+    clip.addEventListener("loadedmetadata", () => { clip.currentTime = at; if (playing) clip.play(); }, { once: true });
+    clip.src = URL.createObjectURL(whole);
+  }
+  if (clip.readyState >= 1) seekable();
+  else clip.addEventListener("loadedmetadata", seekable, { once: true });
   stage.addEventListener("click", (e) => { if (!e.target.closest(".handle") && !dragged) toggle(); });
   seek.max = duration - 1 / data.fps;
   seek.addEventListener("input", () => go(Number(seek.value)));
